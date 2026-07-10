@@ -1,0 +1,129 @@
+:root{
+  --bg:#1e1e1e;
+  --panel:#111;
+  --text:#ffffff;
+  --digit-bg:#333;
+  --special-blue:#006eff;
+  --special-blue-hover:#1a82ff;
+  --accent:#f39c12;
+  --screen-green:#0f0;
+}
+
+/* global */
+*{box-sizing:border-box}
+
+.calculator{
+  width: 380px;
+  max-width:95%;
+  margin:18px auto;
+  padding:14px;
+  border-radius:12px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Segoe UI", Roboto, Arial, sans-serif;
+  box-shadow:0 8px 22px rgba(0,0,0,0.6);
+}
+
+/* top row / mode */
+.top-row{display:flex;justify-content:flex-end;margin-bottom:8px}
+.mode{display:flex;gap:8px;align-items:center}
+.mode-pill{
+  background:rgba(255,255,255,0.04);
+  padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px;color:#cfcfcf;cursor:pointer;
+}
+.mode-pill:hover{background:rgba(255,255,255,0.07)}
+
+/* display */
+.display{margin-bottom:10px}
+.display input{
+  width:100%;
+  padding:10px 12px;
+  font-size:26px;
+  text-align:right;
+  border:none;border-radius:8px;
+  background:var(--panel);
+  color:var(--screen-green);
+  box-shadow:inset 0 0 12px rgba(0,0,0,0.7);
+  outline:none;
+}
+
+/* compact layout : specials top, numbers/operators bottom */
+.buttons-grid-compact {
+  display: grid;
+  grid-template-rows: auto auto;
+  gap: 10px;
+}
+
+/* specials: 12 boutons en 4 colonnes x 3 lignes (compact) */
+.spec-top {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 40px;
+  gap: 8px;
+}
+
+/* bottom grid: 4 cols x 4 rows (nombres + opérateurs) */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 44px;
+  gap: 8px;
+}
+
+/* boutons */
+.btn {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 6px;
+  background: var(--digit-bg, #333);
+  color: var(--text, #fff);
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition: transform .06s, background .12s;
+}
+.btn:hover { background: #4a4a4a; }
+.btn:active { transform: translateY(1px) scale(.995); }
+
+/* boutons spéciaux uniformes en bleu */
+.btn.special {
+  background: var(--special-blue, #006eff);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,110,255,0.14);
+}
+.btn.special:hover { background: var(--special-blue-hover, #1a82ff); }
+
+/* C et BACK en rouge (classes .clear et .back dans JSX) */
+.btn.clear,
+.btn.back {
+  background: #e74c3c;
+  box-shadow: 0 4px 10px rgba(231,76,60,0.16);
+  color: #fff;
+}
+.btn.clear:hover,
+.btn.back:hover { background: #ff5b4a; }
+
+/* historique compact */
+.history {
+  margin-top: 12px;
+  background: rgba(255,255,255,0.03);
+  padding: 8px;
+  border-radius: 8px;
+  max-height: 140px;
+  overflow:auto;
+}
+.history h4 { margin:0 0 8px; text-align:center; color:var(--accent); font-size:13px; }
+.history li { font-size:12px; padding:6px 4px; color:#ddd; border-bottom:1px dashed rgba(255,255,255,0.03); }
+.history .empty { color:#ff0808; text-align:center; }
+
+/* responsive */
+@media (max-width:420px) {
+  .spec-top { grid-auto-rows: 36px; gap:6px; }
+  .bottom-grid { grid-auto-rows: 40px; gap:6px; }
+  .btn { font-size:13px; }
+  .display input { font-size:20px; padding:8px; }
+}
